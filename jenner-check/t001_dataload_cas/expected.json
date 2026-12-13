@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-13T10:20:00Z",
+  "_captured_run_id": "r_e629a462f64542059e57cebcda6e2fd7",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The session LOCALSESSION was started in this process",
+    "The table CLASS has been created in caslib CASUSER",
+    "Request to TERMINATE completed for session LOCALSESSION"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
