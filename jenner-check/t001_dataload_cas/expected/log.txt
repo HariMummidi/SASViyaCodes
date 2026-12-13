@@ -1,0 +1,59 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          %let dataset=sashelp.class; /* values the script expects the caller to set */
+3          %let caslib=casuser;
+4
+5          data _null_;
+6          firstper = find("&dataset",".",1); /* Get position of first period in input string */
+7          call symputx("table",substr(trim(left("&dataset")),firstper+1)); /* extract the table name from the lib.table string */
+8          run;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+9
+10         * Starting new cas session;
+11
+12         cas localSession sessopts=(caslib="&caslib" timeout=1800 locale="en_US");
+NOTE: 'CASLIB' is now casuser for session LOCALSESSION.
+NOTE: 'TIMEOUT' is now 1800 for session LOCALSESSION.
+NOTE: 'LOCALE' is now en_US for session LOCALSESSION.
+NOTE: The session LOCALSESSION was started in this process. The UUID is d610dc0c-ad94-4742-a8bc-8f2789badadf. The default CASLIB is CASUSER.
+NOTE: CAS sessions are emulated locally in this process; no CAS server is contacted and no data leaves this machine.
+13
+14         * Removing the in-memory table "tableName" from "sourceCaslib";
+15
+16         proc casutil;
+17             droptable casdata="&table" quiet;
+18         run;
+19         quit;
+NOTE: PROCEDURE CASUTIL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         * Load the sas data set from Base engine Library (library.tableName) into;
+22         * specified caslib ("myCaslib") and save as "targetTableName";
+23
+24         proc casutil;
+25         load data=&dataset casout="&table" promote;
+26         run;
+27         quit;
+NOTE: Cloud Analytic Services made the uploaded file available as table CLASS in caslib CASUSER.
+NOTE: The table CLASS has been created in caslib CASUSER from binary data uploaded to Cloud Analytic Services.
+NOTE: PROCEDURE CASUTIL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29
+30         * Terminating the cas session;
+31
+32         cas localSession terminate;
+NOTE: Deletion of the session LOCALSESSION was successful.
+NOTE: The default CAS session LOCALSESSION identified by SAS option SESSREF= was terminated. Use the OPTIONS statement to set the SESSREF= option to an active session.
+NOTE: Request to TERMINATE completed for session LOCALSESSION.

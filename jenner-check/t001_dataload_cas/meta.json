@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_dataload_cas",
+  "source_file": "dataload.sas",
+  "source_blob_sha": "c13a3dc1a61ccde5689f918c22319695513a0c27",
+  "source_commit": "8edcf3471dcf41b4a858c8e46a979400f62c01d5",
+  "notes": "CAS load script run unmodified; autoexec supplies the &dataset (sashelp.class) and &caslib (casuser) macro variables the script expects from its caller."
+}
